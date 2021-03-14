@@ -2,6 +2,7 @@ General notes on setting up Quantum Leaps QP Framework.
 
 * [QP Homepage](https://www.state-machine.com/products/qp/)
 * [QPC Repo](https://github.com/QuantumLeaps/qpc) - the C version of QP
+* [QPC Reference Manual](https://www.state-machine.com/qpc/)
 
 **STEPS**
 * Download [release zip](https://github.com/QuantumLeaps/qpc/releases)
