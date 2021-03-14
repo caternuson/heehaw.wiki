@@ -5,4 +5,13 @@ General notes on setting up Quantum Leaps QP Framework.
 
 **STEPS**
 * Download [release zip](https://github.com/QuantumLeaps/qpc/releases)
+* Unzip
+* Copy:
+```
+\qpc
+|- include
+|- ports/arc-cm
+|- src
+```
+
 
