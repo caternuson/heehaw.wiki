@@ -1,5 +1,5 @@
 General notes on setting up Quantum Leaps QP Framework.
-
+[[https://www.state-machine.com/qpc/qp_components.jpg]]
 * [QP Homepage](https://www.state-machine.com/products/qp/)
 * [QPC Repo](https://github.com/QuantumLeaps/qpc) - the C version of QP
 * [QPC Reference Manual](https://www.state-machine.com/qpc/)
@@ -14,5 +14,7 @@ General notes on setting up Quantum Leaps QP Framework.
 |- ports/arc-cm
 |- src
 ```
+
+
 
 
