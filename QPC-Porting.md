@@ -6,7 +6,7 @@ General notes on setting up Quantum Leaps QP Framework.
 **STEPS**
 * Download [release zip](https://github.com/QuantumLeaps/qpc/releases)
 * Unzip
-* Copy:
+* Copy to heehaw project folder:
 ```
 \qpc
 |- include
