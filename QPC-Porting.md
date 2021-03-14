@@ -15,6 +15,7 @@ General notes on setting up Quantum Leaps QP Framework.
 |- src
 ```
 * reference Makefile: `qpc/examples/arm-cm/blinky_efm32-slstk3401a/qk/gnu/Makefile`
+* add required info into `asf4.mk` to be included in main application Makefile
 
 
 
