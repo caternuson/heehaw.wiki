@@ -1,0 +1,43 @@
+# Microcontrollers Used
+
+| CHIP | Product |
+|------|---------|
+| ATSAMD09D14A | Dev Board, Joy Wing, miniTFT Wing, NeoTrellis |
+| ATSAMD10D14A | Soil Sensor |
+| ATSAMD21G18A | Crickit |
+
+# Source Code Folder Layout
+```
+\
+|- boards             board specific build configuration definitions
+|- bsp                board support package 
+|- build              build output goes here
+|- Device_Startup     MCU specific `int main(void)`
+|- include            application header files
+|- lib                SAMD and QP             
+|- scripts            loader scripts
+|- source             application source files
+```
+
+# Registers
+* Seesaw uses a 2 byte register scheme ([more info](https://learn.adafruit.com/adafruit-seesaw-atsamd09-breakout/reading-and-writing-data))
+  * First byte (`highByte`) = **base register** address (ex, 0x0E = NeoPixel)
+  * Second byte (`lowByte`) = **function register** address (ex, 0x01 = NeoPixel output pin)
+* List of **base registers**
+  * `0x00` - status
+  * `0x01` - GPIO
+  * `0x02`-`0x07` - sercom
+  * `0x08` - timer
+  * `0x09` - ADC
+  * `0x0A` - DAC
+  * `0x0B` - interrupts
+  * `0x0C` - DAP
+  * `0x0D` - EEPROM
+  * `0x0E` - NeoPixel
+  * `0x0F` - touch
+  * `0x10` - keypad
+  * `0x11` - encoder
+* **Function registers** are specific within each **base register** group.
+* Routing is done in `Delegate.cpp` with nested switch statements
+  * see `Delegate::Started()`
+* Constants are defined in `RegisterMap.h`
