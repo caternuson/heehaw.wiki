@@ -15,3 +15,35 @@
 * `i2c_s_async_abort_tx`
 * `i2c_s_async_get_status`
 * `i2c_s_async_get_version`
+
+## Interrupts
+
+The I2C has one common interrupt request line for all the interrupt sources.
+There are four interrupt sources.
+The user must read `INTFLAG` to determine which source produced the interrupt.
+
+* Error (`ERROR`)
+* Data Ready (`DRDY`)
+* Address Match (`AMATCH`)
+* Stop Received (`PREC`)
+
+## API Callbacks for Interrupts
+
+The API allows registering these callbacks:
+* `I2C_S_ERROR` -> `cbs.error()`
+* `I2C_S_TX_PENDING` -> `cbs.tx_pending()`
+* `I2C_S_TX_COMPLETE` -> `cbs.tx()`
+* `I2C_S_RX_COMPLETE` -> `cbs.rx()`
+
+The `INTFLAG` is checked by `_sercom_i2c_s_irq_handler()` in `/hpl/sercom/hpl_sercom.c`.
+* `ERROR` -> `cb.error()`
+* `DRDY` -> `cb.rx_done()` or `cb.tx()` depending on `STATUS.DIR` bit
+* `AMATCH` -> no callback, `AMATCH` flag cleared
+* `PREC` -> no callback, `PREC` flag cleared
+
+These `cb` callbacks are mapped in `i2c_s_async_init()` in `/hal/src/hal_i2c_s_async.c`.
+* `cb.error` -> `i2c_s_async_error` -> `cbs.error()`
+* `cb.tx` -> `i2c_s_async_tx` -> `cbs.tx_pending()` and `cbs.tx()`
+* `cb.rx_done` -> `i2c_s_async_byte_received` -> `cbs.rx()`
+
+
