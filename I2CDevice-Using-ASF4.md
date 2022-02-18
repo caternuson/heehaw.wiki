@@ -42,8 +42,8 @@ The `INTFLAG` is checked by `_sercom_i2c_s_irq_handler()` in `/hpl/sercom/hpl_se
 * `PREC` -> no callback, `PREC` flag cleared
 
 These `cb` callbacks are mapped in `i2c_s_async_init()` in `/hal/src/hal_i2c_s_async.c`.
-* `cb.error` -> `i2c_s_async_error` -> `cbs.error()`
-* `cb.tx` -> `i2c_s_async_tx` -> `cbs.tx_pending()` and `cbs.tx()`
-* `cb.rx_done` -> `i2c_s_async_byte_received` -> `cbs.rx()`
+* `cb.error` -> `i2c_s_async_error` which calls `cbs.error()`
+* `cb.tx` -> `i2c_s_async_tx` which calls `cbs.tx_pending()` and `cbs.tx()`
+* `cb.rx_done` -> `i2c_s_async_byte_received` which calls `cbs.rx()`
 
 
