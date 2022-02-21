@@ -11,7 +11,7 @@ General notes on setting up Quantum Leaps QP Framework.
 ```
 \qpc
 |- include
-|- ports/arc-cm
+|- ports/arm-cm
 |- src
 ```
 * reference Makefile: `qpc/examples/arm-cm/blinky_efm32-slstk3401a/qk/gnu/Makefile`
