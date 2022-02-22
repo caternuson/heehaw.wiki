@@ -19,5 +19,6 @@ General notes on porting in Atmel's Advanced Software Framework (ASF) for low le
 ## Installing as Submodule
 
 * Add submodle `git submodule add https://github.com/adafruit/asf4.git`
+* Move `CMSIS/Core/Include` up one to just be `CMSIS/Include`
 * Do **not** add `asf4/{CHIP_FAMILY}/config` to Makefile includes
 * Add local `asf4_config/{CHIP_FAMILY}/` to Makefile (replaces above)
