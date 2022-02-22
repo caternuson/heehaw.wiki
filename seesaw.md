@@ -41,3 +41,12 @@
 * Routing is done in `Delegate.cpp` with nested switch statements
   * see `Delegate::Started()`
 * Constants are defined in `RegisterMap.h`
+
+## I2C Device Implementation
+* Uses `SERCOM1`
+* Single interrupt handled by `SERCOM1_Handler`
+  * `#def`'d to `CONFIG_I2C_SLAVE_HANDLER` in `board_config.h`
+* Implemented in `I2CSlave.cpp`
+  * bits in sercom's `INTFLAG` checked for (see ATSAMD datasheet):
+    * `ERROR` (error), `DRDY` (data ready), `AMATCH` (address match), `PREC` (stop)
+    * for case of `DRDY`, direction bit (`DIR`) is checked in sercom's `STATUS` register 
