@@ -45,7 +45,13 @@
 ## I2C Device Implementation
 * Uses sercom set with `CONFIG_I2C_SLAVE_SERCOM` in `board_config.h`
   * typically `SERCOM1`
-  * sercom is configured for I2C slave mode (see ATSAMD datasheet)
+  * passed in when creating `I2CSlave` instance [[ref](https://github.com/adafruit/seesaw/blob/c22f5b564a60885baaad7a1223e918559606b1e5/source/main.cpp#L52)]
+  * saved to `I2CSlave.m_sercom` member variable [[ref](https://github.com/adafruit/seesaw/blob/c22f5b564a60885baaad7a1223e918559606b1e5/source/I2CSlave.cpp#L88)]
+  * initialization call in `Stopped` (initial) state handler [[ref](https://github.com/adafruit/seesaw/blob/c22f5b564a60885baaad7a1223e918559606b1e5/source/I2CSlave.cpp#L218)]
+  * actual initialization code in `bsp_sercom.cpp` [[ref](https://github.com/adafruit/seesaw/blob/c22f5b564a60885baaad7a1223e918559606b1e5/bsp/bsp_sercom.cpp#L166)]
+    * clocks are initialized
+    * sercom is configured for I2C slave mode
+    * address set
 * Single ARM core interrupt handled by `SERCOM1_Handler`
   * `#def`'d to `CONFIG_I2C_SLAVE_HANDLER` in `board_config.h`
 * Implemented in `I2CSlave.cpp`
