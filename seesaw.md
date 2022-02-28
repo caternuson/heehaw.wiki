@@ -54,8 +54,7 @@
     * address set
 * Single ARM core interrupt handled by `SERCOM1_Handler`
   * `#def`'d to `CONFIG_I2C_SLAVE_HANDLER` in `board_config.h`
-* Implemented in `I2CSlave.cpp`
-  * [source here](https://github.com/adafruit/seesaw/blob/c22f5b564a60885baaad7a1223e918559606b1e5/source/I2CSlave.cpp#L427)
-  * bits in sercom's `INTFLAG` checked for (see ATSAMD datasheet):
-    * `ERROR` (error), `DRDY` (data ready), `AMATCH` (address match), `PREC` (stop)
-    * for case of `DRDY`, direction bit (`DIR`) is checked in sercom's `STATUS` register 
+  * Implemented in `I2CSlave.cpp` [[ref](https://github.com/adafruit/seesaw/blob/c22f5b564a60885baaad7a1223e918559606b1e5/source/I2CSlave.cpp#L427)]
+    * bits in sercom's `INTFLAG` checked for (see ATSAMD datasheet):
+      * `ERROR` (error), `DRDY` (data ready), `AMATCH` (address match), `PREC` (stop)
+      * for case of `DRDY`, direction bit (`DIR`) is checked in sercom's `STATUS` register 
