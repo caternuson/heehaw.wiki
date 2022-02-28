@@ -1,3 +1,9 @@
+***
+# NOTE
+
+The lack of ability to register callbacks for address match (`AMATCH`) and stop (`PREC`) limit the usability of this driver API. It is essentially limited to single byte transfers.
+***
+
 * [ASF4 API Reference Manual](https://onlinedocs.microchip.com/pr/GUID-2A8AADED-413E-4021-AF0C-D99E61B8160D-en-US-4/index.html)
 * [I2C device async driver](https://onlinedocs.microchip.com/pr/GUID-2A8AADED-413E-4021-AF0C-D99E61B8160D-en-US-4/GUID-578646D4-48A9-4D1C-8D23-DEA91B4FE755.html)
 
