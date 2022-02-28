@@ -41,11 +41,11 @@ The API allows registering these callbacks:
 * `I2C_S_TX_COMPLETE` -> `cbs.tx()`
 * `I2C_S_RX_COMPLETE` -> `cbs.rx()`
 
-The `INTFLAG` is checked by `_sercom_i2c_s_irq_handler()` in `/hpl/sercom/hpl_sercom.c`.
+The `INTFLAG` is checked by `_sercom_i2c_s_irq_handler()` in `/hpl/sercom/hpl_sercom.c` to determine which handler to call for which I2C interrupt.
 * `ERROR` -> `cb.error()`
 * `DRDY` -> `cb.rx_done()` or `cb.tx()` depending on `STATUS.DIR` bit
-* `AMATCH` -> no callback, `AMATCH` flag cleared
-* `PREC` -> no callback, `PREC` flag cleared
+* `AMATCH` -> **no callback**, `AMATCH` flag cleared
+* `PREC` -> **no callback**, `PREC` flag cleared
 
 These `cb` callbacks are mapped in `i2c_s_async_init()` in `/hal/src/hal_i2c_s_async.c`.
 * `cb.error` -> `i2c_s_async_error` which calls `cbs.error()`
