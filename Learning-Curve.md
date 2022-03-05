@@ -6,5 +6,6 @@ Several separate projects were created to work through various baby steps. In or
 * [samsee](https://github.com/caternuson/samsee) - same approach as above, but make basic I2C target device
   * goal = a basic I2C target device while blinking an LED
 * [samqpc](https://github.com/caternuson/samqpc) - playing around with QPC
+  * goal = learn QPC
 * [heehaw blink](https://github.com/caternuson/heehaw/releases/tag/basic_blink) - basic blink using QPC
   * goal = blinking an LED using QPC framework
