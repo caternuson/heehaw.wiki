@@ -65,3 +65,7 @@
   * `I2CSlaveReceive` event [[ref](https://github.com/adafruit/seesaw/blob/c22f5b564a60885baaad7a1223e918559606b1e5/include/event.h#L659)]
   * signal name is `I2C_SLAVE_RECEIVE`
   * the `I2CSlave` active object is the only subscriber (so it's notifying itself)
+  * handled [here](https://github.com/adafruit/seesaw/blob/c22f5b564a60885baaad7a1223e918559606b1e5/source/I2CSlave.cpp#L333)
+  * publishes a `DelegateProcessCommand` (signal name: `DELEGATE_PROCESS_COMMAND`)
+  * the `Delegate` active object is the only subscriber
+* The `Delegate` active object handles it [here](https://github.com/adafruit/seesaw/blob/c22f5b564a60885baaad7a1223e918559606b1e5/source/Delegate.cpp#L156)
