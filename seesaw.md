@@ -57,4 +57,9 @@
   * Implemented in `I2CSlave.cpp` [[ref](https://github.com/adafruit/seesaw/blob/c22f5b564a60885baaad7a1223e918559606b1e5/source/I2CSlave.cpp#L427)]
     * bits in sercom's `INTFLAG` checked for (see ATSAMD datasheet):
       * `ERROR` (error), `DRDY` (data ready), `AMATCH` (address match), `PREC` (stop)
-      * for case of `DRDY`, direction bit (`DIR`) is checked in sercom's `STATUS` register 
+      * for case of `DRDY`, direction bit (`DIR`) is checked in sercom's `STATUS` register
+    * lots of helper funcs defined in `bsp/bsp_sercom.h` [[ref](https://github.com/adafruit/seesaw/blob/master/bsp/bsp_sercom.h)]
+      * basically just bit foo on the sercom registers
+    * single callback to notify QPC framework `I2CSlave::ReceiveCallback` [[ref](https://github.com/adafruit/seesaw/blob/c22f5b564a60885baaad7a1223e918559606b1e5/source/I2CSlave.cpp#L419)]
+* `I2CSlave::ReceiveCallback` publishes event `I2CSlaveReceive` with `high_byte`, `low_byte`, and `len` of aux data [[ref](https://github.com/adafruit/seesaw/blob/c22f5b564a60885baaad7a1223e918559606b1e5/source/I2CSlave.cpp#L419)]
+  * `I2CSlaveReceive` event [[ref](https://github.com/adafruit/seesaw/blob/c22f5b564a60885baaad7a1223e918559606b1e5/include/event.h#L659)]
