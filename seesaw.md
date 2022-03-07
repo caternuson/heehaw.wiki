@@ -63,3 +63,5 @@
     * single callback to notify QPC framework `I2CSlave::ReceiveCallback` [[ref](https://github.com/adafruit/seesaw/blob/c22f5b564a60885baaad7a1223e918559606b1e5/source/I2CSlave.cpp#L419)]
 * `I2CSlave::ReceiveCallback` publishes event `I2CSlaveReceive` with `high_byte`, `low_byte`, and `len` of aux data [[ref](https://github.com/adafruit/seesaw/blob/c22f5b564a60885baaad7a1223e918559606b1e5/source/I2CSlave.cpp#L419)]
   * `I2CSlaveReceive` event [[ref](https://github.com/adafruit/seesaw/blob/c22f5b564a60885baaad7a1223e918559606b1e5/include/event.h#L659)]
+  * signal name is `I2C_SLAVE_RECEIVE`
+  * the `I2CSlave` active object is the only subscriber (so it's notifying itself)
